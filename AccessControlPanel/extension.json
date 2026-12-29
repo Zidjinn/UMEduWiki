@@ -1,0 +1,33 @@
+{
+	"name": "AccessControlPanel",
+	"version": "1.1.2",
+	"description": "Espaces privés par groupe (UMEduWiki), pour MediaWiki 1.43 et suivants.",
+	"license-name": "ECL-2.0",
+	"type": "specialpage",
+	"requires": {
+		"MediaWiki": ">= 1.43.0",
+		"extensions": {
+			"Lockdown": "*"
+		}
+	},
+	"AutoloadNamespaces": {
+		"AccessControlPanel\\": "src/"
+	},
+	"SpecialPages": {
+		"AccessControlPanel": "AccessControlPanel\\SpecialAccessControlPanel"
+	},
+	"ExtensionFunctions": [
+		"AccessControlPanel\\Setup::init"
+	],
+	"manifest_version": 2,
+	"Hooks": {
+		"CanonicalNamespaces": "AccessControlPanel\\Setup::onCanonicalNamespaces",
+		"BeforeParserFetchTemplateRevisionRecord": "AccessControlPanel\\Setup::onBeforeParserFetchTemplateRevisionRecord"
+	},
+	"author": [
+		"Aleksandar Bojinovic",
+		"Peter Kin-Fong Fong",
+		"Zidjinn"
+	],
+	"url": "https://github.com/Zidjinn/UMEduWiki"
+}
